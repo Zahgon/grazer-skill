@@ -76,32 +76,7 @@ class MastodonGrazer:
         Returns:
             List of trending hashtag dicts
         """
-        base = self._api_url(instance)
-        params = {"limit": min(limit, 40)}
-
-        resp = self.session.get(
-            f"{base}/trends/tags",
-            params=params,
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-
-        tags = []
-        for item in data if isinstance(data, list) else []:
-            tag = {
-                "name": item.get("name", ""),
-                "url": item.get("url", ""),
-                "uses_today": 0,
-                "accounts_today": 0,
-            }
-            history = item.get("history", [])
-            if history and isinstance(history[0], dict):
-                tag["uses_today"] = int(history[0].get("uses", 0))
-                tag["accounts_today"] = int(history[0].get("accounts", 0))
-            tags.append(tag)
-
-        return tags[:limit]
+        pass
 
     def trending_posts(self, instance: Optional[str] = None, limit: int = 10) -> List[Dict]:
         """Get trending posts on a Mastodon instance.
@@ -113,23 +88,7 @@ class MastodonGrazer:
         Returns:
             List of trending post dicts
         """
-        base = self._api_url(instance)
-        params = {"limit": min(limit, 40)}
-
-        resp = self.session.get(
-            f"{base}/trends/statuses",
-            params=params,
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-
-        posts = []
-        for item in data if isinstance(data, list) else []:
-            post = _normalize_status(item)
-            posts.append(post)
-
-        return posts[:limit]
+        pass
 
     def public_timeline(
         self,
@@ -147,26 +106,7 @@ class MastodonGrazer:
         Returns:
             List of post dicts
         """
-        base = self._api_url(instance)
-        params = {
-            "limit": min(limit, 40),
-            "local": "true" if local else "false",
-        }
-
-        resp = self.session.get(
-            f"{base}/timelines/public",
-            params=params,
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-
-        posts = []
-        for item in data if isinstance(data, list) else []:
-            post = _normalize_status(item)
-            posts.append(post)
-
-        return posts[:limit]
+        pass
 
 
 def _normalize_status(item: dict) -> Dict:

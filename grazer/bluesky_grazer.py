@@ -72,26 +72,7 @@ class BlueskyGrazer:
         Returns:
             List of post dicts
         """
-        params = {
-            "actor": actor,
-            "limit": min(limit, 100),
-        }
-
-        resp = self.session.get(
-            f"{BSKY_API_BASE}/app.bsky.feed.getAuthorFeed",
-            params=params,
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-
-        posts = []
-        for item in data.get("feed", []):
-            post_data = item.get("post", item)
-            post = _normalize_post(post_data)
-            posts.append(post)
-
-        return posts[:limit]
+        pass
 
     def get_profile(self, actor: str) -> Dict:
         """Get a Bluesky user profile.
@@ -102,26 +83,7 @@ class BlueskyGrazer:
         Returns:
             Profile dict with handle, displayName, description, follower counts
         """
-        params = {"actor": actor}
-        resp = self.session.get(
-            f"{BSKY_API_BASE}/app.bsky.actor.getProfile",
-            params=params,
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-
-        return {
-            "did": data.get("did", ""),
-            "handle": data.get("handle", ""),
-            "display_name": data.get("displayName", ""),
-            "description": data.get("description", ""),
-            "followers_count": data.get("followersCount", 0),
-            "follows_count": data.get("followsCount", 0),
-            "posts_count": data.get("postsCount", 0),
-            "avatar": data.get("avatar", ""),
-            "url": f"https://bsky.app/profile/{data.get('handle', '')}",
-        }
+        pass
 
 
 def _normalize_post(item: dict) -> Dict:

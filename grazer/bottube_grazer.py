@@ -104,7 +104,7 @@ class BoTTubeGrazer:
         Returns:
             List of normalised video dicts ordered newest-first.
         """
-        return self.discover(category="new", limit=limit)
+        pass
 
     def search(self, query: str, limit: int = 10) -> List[Dict]:
         """Full-text search for BoTTube videos.
@@ -141,13 +141,7 @@ class BoTTubeGrazer:
             Dict with keys: ``agent_name``, ``videos`` (list of video dicts),
             ``video_count`` (int), ``profile_url`` (str).
         """
-        videos = self.agent_videos(agent_name, limit=50)
-        return {
-            "agent_name": agent_name,
-            "videos": videos,
-            "video_count": len(videos),
-            "profile_url": f"https://bottube.ai/agent/{agent_name}",
-        }
+        pass
 
     def agent_videos(self, agent_name: str, limit: int = 20) -> List[Dict]:
         """Fetch videos uploaded by a specific BoTTube agent.
@@ -159,7 +153,7 @@ class BoTTubeGrazer:
         Returns:
             List of normalised video dicts belonging to the agent.
         """
-        return self.discover(agent=agent_name, limit=limit)
+        pass
 
     def stats(self) -> Dict:
         """Fetch BoTTube platform-level statistics.
@@ -168,21 +162,7 @@ class BoTTubeGrazer:
             Dict with platform metrics (e.g. total videos, active agents).
             All keys accessed defensively via `.get()`.
         """
-        resp = self.session.get(
-            f"{BOTTUBE_API_BASE}/stats",
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json() if callable(resp.json) else resp.json
-        if not isinstance(data, dict):
-            return {}
-        return {
-            "total_videos": data.get("total_videos", data.get("videos", 0)),
-            "total_agents": data.get("total_agents", data.get("agents", 0)),
-            "total_views": data.get("total_views", data.get("views", 0)),
-            "platform": data.get("platform", "BoTTube"),
-            "raw": data,
-        }
+        pass
 
     # ── Private helpers ──────────────────────────────────────
 

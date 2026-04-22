@@ -145,13 +145,9 @@ class ArxivGrazer:
 
     def get_paper(self, arxiv_id: str) -> Optional[Dict]:
         """Get a single paper by arXiv ID (e.g. '2401.12345')."""
-        params = {"id_list": arxiv_id, "max_results": 1}
-        resp = self.session.get(ARXIV_API_BASE, params=params, timeout=self.timeout)
-        resp.raise_for_status()
-        papers = _parse_atom_entries(resp.text)
-        return papers[0] if papers else None
+        pass
 
     @staticmethod
     def available_categories() -> Dict[str, str]:
         """Return the shorthand-to-arXiv category mapping."""
-        return dict(CATEGORIES)
+        pass

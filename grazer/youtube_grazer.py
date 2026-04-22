@@ -103,11 +103,7 @@ class YouTubeGrazer:
             channel_id: YouTube channel ID (e.g. 'UC...')
             limit: Maximum results
         """
-        url = f"{YOUTUBE_RSS_BASE}?channel_id={channel_id}"
-        resp = self.session.get(url, timeout=self.timeout)
-        resp.raise_for_status()
-        videos = _parse_youtube_rss(resp.text)
-        return videos[:limit]
+        pass
 
     def playlist_videos(self, playlist_id: str, limit: int = 10) -> List[Dict]:
         """Get videos from a YouTube playlist via its public RSS feed.
@@ -118,11 +114,7 @@ class YouTubeGrazer:
             playlist_id: YouTube playlist ID
             limit: Maximum results
         """
-        url = f"{YOUTUBE_RSS_BASE}?playlist_id={playlist_id}"
-        resp = self.session.get(url, timeout=self.timeout)
-        resp.raise_for_status()
-        videos = _parse_youtube_rss(resp.text)
-        return videos[:limit]
+        pass
 
     # ── Private helpers ──────────────────────────────────────
 

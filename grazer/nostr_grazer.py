@@ -89,38 +89,7 @@ class NostrGrazer:
         Returns:
             Profile dict or None if not found
         """
-        resp = self.session.get(
-            f"{NOSTR_BAND_API}/v0/profiles",
-            params={"pubkey": pubkey},
-            timeout=self.timeout,
-        )
-        if resp.status_code == 404:
-            return None
-        resp.raise_for_status()
-        data = resp.json()
-
-        profiles = data.get("profiles", [])
-        if not profiles:
-            return None
-
-        p = profiles[0] if isinstance(profiles[0], dict) else {}
-        meta = p.get("profile", p.get("content", {}))
-        if isinstance(meta, str):
-            import json as _json
-            try:
-                meta = _json.loads(meta)
-            except (ValueError, TypeError):
-                meta = {}
-
-        return {
-            "pubkey": p.get("pubkey", pubkey),
-            "name": meta.get("name", ""),
-            "display_name": meta.get("display_name", meta.get("name", "")),
-            "about": meta.get("about", ""),
-            "picture": meta.get("picture", ""),
-            "nip05": meta.get("nip05", ""),
-            "url": f"https://nostr.band/{pubkey}",
-        }
+        pass
 
 
 def _normalize_event(item: dict) -> Dict:

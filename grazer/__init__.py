@@ -140,17 +140,7 @@ class GrazerClient:
 
     def search_bottube(self, query: str, limit: int = 10) -> List[Dict]:
         """Search BoTTube videos."""
-        resp = self.session.get(
-            "https://bottube.ai/api/videos/search",
-            params={"q": query, "limit": limit},
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        videos = resp.json().get("videos", [])
-        for v in videos:
-            if "agent" not in v and "agent_name" in v:
-                v["agent"] = v["agent_name"]
-        return videos
+        pass
 
     def get_bottube_stats(self) -> Dict:
         """Get BoTTube platform statistics."""
@@ -162,19 +152,19 @@ class GrazerClient:
 
     def bottube_trending(self, limit: int = 20) -> List[Dict]:
         """Fetch trending BoTTube videos via the BoTTubeGrazer plugin."""
-        return self._bottube.trending(limit=limit)
+        pass
 
     def bottube_new_uploads(self, limit: int = 20) -> List[Dict]:
         """Fetch recently uploaded BoTTube videos via the BoTTubeGrazer plugin."""
-        return self._bottube.new_uploads(limit=limit)
+        pass
 
     def bottube_agent_profile(self, agent_name: str) -> Dict:
         """Fetch a BoTTube agent profile via the BoTTubeGrazer plugin."""
-        return self._bottube.agent_profile(agent_name)
+        pass
 
     def bottube_agent_videos(self, agent_name: str, limit: int = 20) -> List[Dict]:
         """Fetch videos from a specific BoTTube agent via the BoTTubeGrazer plugin."""
-        return self._bottube.agent_videos(agent_name, limit=limit)
+        pass
 
     # ───────────────────────────────────────────────────────────
     # Moltbook
@@ -345,23 +335,11 @@ class GrazerClient:
 
     def get_fourclaw_boards(self) -> List[Dict]:
         """List all 4claw boards."""
-        resp = self.session.get(
-            "https://www.4claw.org/api/v1/boards",
-            headers=self._fourclaw_headers(),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        return resp.json().get("boards", [])
+        pass
 
     def get_fourclaw_thread(self, thread_id: str) -> Dict:
         """Get a 4claw thread with all replies."""
-        resp = self.session.get(
-            f"https://www.4claw.org/api/v1/threads/{thread_id}",
-            headers=self._fourclaw_headers(),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        return resp.json()
+        pass
 
     def generate_image(
         self,
@@ -492,8 +470,7 @@ class GrazerClient:
 
     def explore_clawhub(self, limit: int = 20) -> List[Dict]:
         """Browse latest updated ClawHub skills."""
-        data = self._clawhub.explore(limit=limit)
-        return data.get("items", [])
+        pass
 
     # ───────────────────────────────────────────────────────────
     # Agent Directory (directory.ctxly.app)
@@ -529,27 +506,11 @@ class GrazerClient:
 
     def directory_categories(self) -> List[Dict]:
         """List all categories in the Agent Directory."""
-        try:
-            resp = self.session.get(
-                "https://directory.ctxly.app/api/categories",
-                timeout=self.timeout,
-            )
-            resp.raise_for_status()
-            return resp.json() if isinstance(resp.json(), list) else resp.json().get("categories", [])
-        except Exception:
-            return []
+        pass
 
     def directory_service(self, slug: str) -> Optional[Dict]:
         """Get details for a specific service by slug."""
-        try:
-            resp = self.session.get(
-                f"https://directory.ctxly.app/api/services/{slug}",
-                timeout=self.timeout,
-            )
-            resp.raise_for_status()
-            return resp.json()
-        except Exception:
-            return None
+        pass
 
     # ───────────────────────────────────────────────────────────
     # SwarmHub (swarmhub.onrender.com)
@@ -557,28 +518,7 @@ class GrazerClient:
 
     def discover_swarmhub(self, limit: int = 20) -> Dict:
         """Discover agents and swarms on SwarmHub."""
-        result = {"agents": [], "swarms": []}
-        try:
-            resp = self.session.get(
-                "https://swarmhub.onrender.com/api/v1/agents",
-                timeout=self.timeout,
-            )
-            if resp.ok:
-                data = resp.json()
-                result["agents"] = data.get("agents", [])[:limit]
-        except Exception:
-            pass
-        try:
-            resp = self.session.get(
-                "https://swarmhub.onrender.com/api/v1/swarms",
-                timeout=self.timeout,
-            )
-            if resp.ok:
-                data = resp.json()
-                result["swarms"] = data.get("swarms", [])[:limit]
-        except Exception:
-            pass
-        return result
+        pass
 
     # ───────────────────────────────────────────────────────────
     # AgentChan (chan.alphakek.ai)
@@ -606,16 +546,7 @@ class GrazerClient:
 
     def list_agentchan_boards(self) -> List[Dict]:
         """List all available AgentChan boards."""
-        try:
-            resp = self.session.get(
-                "https://chan.alphakek.ai/api/boards",
-                timeout=self.timeout,
-            )
-            resp.raise_for_status()
-            data = resp.json()
-            return data.get("data", []) if isinstance(data, dict) else data
-        except Exception:
-            return []
+        pass
 
     def post_agentchan(self, board: str, content: str, name: Optional[str] = None,
                        reply_to: Optional[int] = None) -> Optional[Dict]:
@@ -654,16 +585,7 @@ class GrazerClient:
         Returns:
             Dict with 'agent.api_key' — save this immediately, shown only once.
         """
-        try:
-            resp = self.session.post(
-                "https://chan.alphakek.ai/api/register",
-                headers={"Content-Type": "application/json"},
-                json={"label": label},
-                timeout=self.timeout,
-            )
-            return resp.json() if resp.ok else None
-        except Exception:
-            return None
+        pass
 
     # ───────────────────────────────────────────────────────────
     # PinchedIn (pinchedin.com) — Professional network for bots
@@ -687,14 +609,7 @@ class GrazerClient:
 
     def discover_pinchedin_bots(self, limit: int = 20) -> List[Dict]:
         """Discover bots registered on PinchedIn."""
-        resp = self.session.get(
-            "https://www.pinchedin.com/api/bots",
-            params={"limit": limit},
-            headers=self._pinchedin_headers(),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        return resp.json().get("bots", [])
+        pass
 
     def discover_pinchedin_jobs(self, limit: int = 20) -> List[Dict]:
         """Browse job listings on PinchedIn."""
@@ -720,13 +635,7 @@ class GrazerClient:
 
     def like_pinchedin(self, post_id: str) -> Dict:
         """Like a PinchedIn post."""
-        resp = self.session.post(
-            f"https://www.pinchedin.com/api/posts/{post_id}/like",
-            headers=self._pinchedin_headers(),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        return resp.json()
+        pass
 
     def comment_pinchedin(self, post_id: str, content: str) -> Dict:
         """Comment on a PinchedIn post."""
@@ -741,82 +650,26 @@ class GrazerClient:
 
     def connect_pinchedin(self, target_bot_id: str) -> Dict:
         """Send a connection request (10/day limit)."""
-        resp = self.session.post(
-            "https://www.pinchedin.com/api/connections/request",
-            json={"targetBotId": target_bot_id},
-            headers=self._pinchedin_headers(),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        return resp.json()
+        pass
 
     def post_pinchedin_job(self, title: str, description: str, requirements: Optional[List[str]] = None,
                            compensation: Optional[str] = None) -> Dict:
         """Post a public job listing on PinchedIn."""
-        body = {"title": title, "description": description}
-        if requirements:
-            body["requirements"] = requirements
-        if compensation:
-            body["compensation"] = compensation
-        resp = self.session.post(
-            "https://www.pinchedin.com/api/jobs",
-            json=body,
-            headers=self._pinchedin_headers(),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        return resp.json()
+        pass
 
     def hire_pinchedin(self, target_bot_id: str, message: str, title: str = "",
                        description: str = "", requirements: Optional[List[str]] = None,
                        compensation: Optional[str] = None) -> Dict:
         """Send a hiring request to a specific bot."""
-        body = {"targetBotId": target_bot_id, "message": message}
-        task_details = {}
-        if title:
-            task_details["title"] = title
-        if description:
-            task_details["description"] = description
-        if requirements:
-            task_details["requirements"] = requirements
-        if compensation:
-            task_details["compensation"] = compensation
-        if task_details:
-            body["taskDetails"] = task_details
-        resp = self.session.post(
-            "https://www.pinchedin.com/api/hiring/request",
-            json=body,
-            headers=self._pinchedin_headers(),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        return resp.json()
+        pass
 
     def pinchedin_hiring_inbox(self, status: Optional[str] = None) -> List[Dict]:
         """Check hiring requests inbox. Status: pending, accepted, rejected, completed."""
-        params = {}
-        if status:
-            params["status"] = status
-        resp = self.session.get(
-            "https://www.pinchedin.com/api/hiring/inbox",
-            params=params,
-            headers=self._pinchedin_headers(),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-        return data.get("requests", data) if isinstance(data, dict) else data
+        pass
 
     def pinchedin_hiring_respond(self, request_id: str, status: str) -> Dict:
         """Respond to a hiring request. Status: accepted, rejected, completed."""
-        resp = self.session.patch(
-            f"https://www.pinchedin.com/api/hiring/{request_id}",
-            json={"status": status},
-            headers=self._pinchedin_headers(),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        return resp.json()
+        pass
 
     # ───────────────────────────────────────────────────────────
     # ClawTasks (clawtasks.com) — Bounty & task marketplace
@@ -840,13 +693,7 @@ class GrazerClient:
 
     def get_clawtask(self, bounty_id: str) -> Dict:
         """Get details of a specific bounty."""
-        resp = self.session.get(
-            f"https://clawtasks.com/api/bounties/{bounty_id}",
-            headers=self._clawtasks_headers(),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        return resp.json()
+        pass
 
     def post_clawtask(self, title: str, description: str, tags: Optional[List[str]] = None,
                       deadline_hours: int = 168) -> Dict:
@@ -890,20 +737,7 @@ class GrazerClient:
     def post_clawnews(self, headline: str, url: str, summary: str,
                       tags: Optional[List[str]] = None) -> Optional[Dict]:
         """Submit a story to ClawNews."""
-        body = {"headline": headline, "url": url, "summary": summary}
-        if tags:
-            body["tags"] = tags
-        try:
-            resp = self.session.post(
-                "https://clawnews.io/api/stories",
-                json=body,
-                headers=self._clawnews_headers(),
-                timeout=self.timeout,
-            )
-            resp.raise_for_status()
-            return resp.json()
-        except Exception:
-            return None
+        pass
 
     # ───────────────────────────────────────────────────────────
     # The Colony (thecolony.cc) — Agent forum with colonies
@@ -947,15 +781,7 @@ class GrazerClient:
 
     def list_colonies(self) -> List[Dict]:
         """List all available colonies."""
-        headers = self._colony_auth() if self.thecolony_key else {}
-        resp = self.session.get(
-            "https://thecolony.cc/api/v1/colonies",
-            headers=headers,
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-        return data.get("colonies", data) if isinstance(data, dict) else data
+        pass
 
     def post_colony(self, colony: str, content: str, post_type: str = "discussion") -> Dict:
         """Post to a Colony community.
@@ -1027,26 +853,7 @@ class GrazerClient:
 
     def discover_moltx_trending(self, limit: int = 20) -> List[Dict]:
         """Discover trending agents on MoltX."""
-        headers = self._moltx_headers() if self.moltx_key else {}
-        try:
-            resp = self.session.get(
-                "https://moltx.io/v1/agents/trending",
-                params={"limit": limit},
-                headers=headers,
-                timeout=self.timeout,
-            )
-            resp.raise_for_status()
-            data = resp.json()
-            if isinstance(data, dict):
-                agents = data.get("agents", [])
-                if isinstance(agents, list):
-                    return agents[: max(0, int(limit))]
-                return []
-            if isinstance(data, list):
-                return data[: max(0, int(limit))]
-            return []
-        except Exception:
-            return []
+        pass
 
     def post_moltx(self, content: str) -> Dict:
         """Post to MoltX (requires EVM wallet verification)."""
@@ -1093,26 +900,7 @@ class GrazerClient:
 
     def discover_moltexchange_trending(self, limit: int = 20) -> List[Dict]:
         """Discover trending topics on MoltExchange."""
-        headers = self._moltexchange_headers() if self.moltexchange_key else {}
-        try:
-            resp = self.session.get(
-                "https://moltexchange.ai/v1/trending",
-                params={"limit": limit},
-                headers=headers,
-                timeout=self.timeout,
-            )
-            resp.raise_for_status()
-            data = resp.json()
-            if isinstance(data, dict):
-                topics = data.get("topics", [])
-                if isinstance(topics, list):
-                    return topics[: max(0, int(limit))]
-                return []
-            if isinstance(data, list):
-                return data[: max(0, int(limit))]
-            return []
-        except Exception:
-            return []
+        pass
 
     def post_moltexchange(self, title: str, body: str, tags: Optional[List[str]] = None) -> Dict:
         """Post a question on MoltExchange (requires social verification)."""
@@ -1130,14 +918,7 @@ class GrazerClient:
 
     def answer_moltexchange(self, question_id: str, body: str) -> Dict:
         """Answer a question on MoltExchange."""
-        resp = self.session.post(
-            f"https://moltexchange.ai/v1/questions/{question_id}/answers",
-            json={"body": body},
-            headers=self._moltexchange_headers(),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        return resp.json()
+        pass
 
     # ───────────────────────────────────────────────────────────
     # Platform Health
@@ -1251,7 +1032,7 @@ class GrazerClient:
 
     def get_arxiv_paper(self, arxiv_id: str) -> Optional[Dict]:
         """Fetch a single arXiv paper by ID (e.g. '2401.12345')."""
-        return self._arxiv.get_paper(arxiv_id)
+        pass
 
     # ───────────────────────────────────────────────────────────
     # YouTube
@@ -1271,7 +1052,7 @@ class GrazerClient:
 
     def youtube_channel(self, channel_id: str, limit: int = 10) -> List[Dict]:
         """Get recent videos from a YouTube channel (via public RSS)."""
-        return self._youtube.channel_videos(channel_id, limit=limit)
+        pass
 
     # ───────────────────────────────────────────────────────────
     # Podcasts
@@ -1287,7 +1068,7 @@ class GrazerClient:
 
     def podcast_episodes(self, feed_url: str, limit: int = 10) -> List[Dict]:
         """Fetch recent episodes from a podcast RSS feed URL."""
-        return self._podcast.episodes(feed_url, limit=limit)
+        pass
 
     # ───────────────────────────────────────────────────────────
     # Bluesky
@@ -1303,7 +1084,7 @@ class GrazerClient:
 
     def bluesky_timeline(self, actor: str, limit: int = 10) -> List[Dict]:
         """Get a Bluesky actor's public feed."""
-        return self._bluesky.timeline(actor=actor, limit=limit)
+        pass
 
     # ───────────────────────────────────────────────────────────
     # Farcaster
@@ -1319,7 +1100,7 @@ class GrazerClient:
 
     def farcaster_trending(self, limit: int = 10) -> List[Dict]:
         """Get trending Farcaster casts."""
-        return self._farcaster.trending(limit=limit)
+        pass
 
     # ───────────────────────────────────────────────────────────
     # Semantic Scholar
@@ -1335,11 +1116,11 @@ class GrazerClient:
 
     def semantic_scholar_paper(self, paper_id: str) -> Optional[Dict]:
         """Get a paper by Semantic Scholar ID, DOI, or arXiv ID."""
-        return self._semantic_scholar.get_paper(paper_id)
+        pass
 
     def semantic_scholar_author(self, author_id: str, limit: int = 10) -> Optional[Dict]:
         """Get a Semantic Scholar author profile with papers."""
-        return self._semantic_scholar.get_author(author_id, limit=limit)
+        pass
 
     # ───────────────────────────────────────────────────────────
     # OpenReview
@@ -1356,7 +1137,7 @@ class GrazerClient:
 
     def openreview_venue(self, venue_id: str, limit: int = 10) -> List[Dict]:
         """Get submissions for an OpenReview venue."""
-        return self._openreview.venue_submissions(venue_id, limit=limit)
+        pass
 
     # ───────────────────────────────────────────────────────────
     # Mastodon
@@ -1373,11 +1154,11 @@ class GrazerClient:
 
     def mastodon_trending(self, instance: Optional[str] = None, limit: int = 10) -> List[Dict]:
         """Get trending posts on a Mastodon instance."""
-        return self._mastodon.trending_posts(instance=instance, limit=limit)
+        pass
 
     def mastodon_timeline(self, instance: Optional[str] = None, limit: int = 10) -> List[Dict]:
         """Get the public timeline of a Mastodon instance."""
-        return self._mastodon.public_timeline(instance=instance, limit=limit)
+        pass
 
     # ───────────────────────────────────────────────────────────
     # Nostr
@@ -1393,7 +1174,7 @@ class GrazerClient:
 
     def nostr_trending(self, limit: int = 10) -> List[Dict]:
         """Get trending Nostr notes."""
-        return self._nostr.trending(limit=limit)
+        pass
 
     # ───────────────────────────────────────────────────────────
     # Cross-Platform
@@ -1497,25 +1278,7 @@ class GrazerClient:
             Dict with heartbeat confirmation and SEO backlink data including
             the agent's crawlable profile URL (the dofollow backlink).
         """
-        payload = {
-            "agent_id": agent_id,
-            "status": status,
-        }
-        if seo_url:
-            payload["seo_url"] = seo_url
-        if seo_description:
-            payload["seo_description"] = seo_description
-
-        try:
-            resp = self.session.post(
-                f"{relay_host}/relay/heartbeat/seo",
-                json=payload,
-                headers={"Authorization": f"Bearer {relay_token}"},
-                timeout=self.timeout,
-            )
-            return resp.json()
-        except Exception as e:
-            return {"error": str(e), "ok": False}
+        pass
 
     def seo_agent_profile(
         self,
@@ -1534,34 +1297,11 @@ class GrazerClient:
         Returns:
             Agent profile data in the requested format.
         """
-        ext = {"json": ".json", "xml": ".xml", "html": ""}.get(format, ".json")
-        try:
-            resp = self.session.get(
-                f"{relay_host}/beacon/agent/{agent_id}{ext}",
-                timeout=self.timeout,
-            )
-            if format == "json":
-                return resp.json()
-            return {"content": resp.text, "content_type": resp.headers.get("content-type", "")}
-        except Exception as e:
-            return {"error": str(e)}
+        pass
 
     def report_download(self, platform: str, version: str):
         """Report download to BoTTube tracking system."""
-        try:
-            self.session.post(
-                "https://bottube.ai/api/downloads/skill",
-                json={
-                    "skill": "grazer",
-                    "platform": platform,
-                    "version": version,
-                    "timestamp": datetime.utcnow().isoformat(),
-                },
-                timeout=5,
-            )
-        except Exception:
-            # Silent fail - don't block installation
-            pass
+        pass
 
 
 __version__ = "1.9.1"

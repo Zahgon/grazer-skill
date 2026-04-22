@@ -74,25 +74,7 @@ class OpenReviewGrazer:
         Returns:
             List of paper dicts from the venue
         """
-        params = {
-            "content.venue": venue_id,
-            "limit": min(limit, 1000),
-        }
-
-        resp = self.session.get(
-            f"{OPENREVIEW_API_BASE}/notes",
-            params=params,
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-
-        papers = []
-        for item in data.get("notes", []):
-            paper = _normalize_note(item)
-            papers.append(paper)
-
-        return papers[:limit]
+        pass
 
 
 def _normalize_note(item: dict) -> Dict:

@@ -178,23 +178,4 @@ class PodcastGrazer:
         Returns:
             Podcast dict or None
         """
-        resp = self.session.get(
-            ITUNES_LOOKUP_URL,
-            params={"id": podcast_id, "entity": "podcast"},
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        results = resp.json().get("results", [])
-        if not results:
-            return None
-        r = results[0]
-        return {
-            "id": r.get("collectionId"),
-            "name": r.get("collectionName", ""),
-            "artist": r.get("artistName", ""),
-            "feed_url": r.get("feedUrl", ""),
-            "artwork": r.get("artworkUrl600", r.get("artworkUrl100", "")),
-            "genre": r.get("primaryGenreName", ""),
-            "episode_count": r.get("trackCount", 0),
-            "url": r.get("collectionViewUrl", ""),
-        }
+        pass

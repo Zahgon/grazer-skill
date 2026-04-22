@@ -101,25 +101,7 @@ class FarcasterGrazer:
         Returns:
             List of cast dicts from the channel
         """
-        params = {
-            "channel_id": channel_id,
-            "limit": min(limit, 100),
-        }
-
-        resp = self.session.get(
-            f"{NEYNAR_API_BASE}/feed/channels",
-            params=params,
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-
-        casts = []
-        for item in data.get("casts", []):
-            cast = _normalize_cast(item)
-            casts.append(cast)
-
-        return casts[:limit]
+        pass
 
 
 def _normalize_cast(item: dict) -> Dict:

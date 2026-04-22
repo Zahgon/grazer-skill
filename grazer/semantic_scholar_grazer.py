@@ -81,27 +81,7 @@ class SemanticScholarGrazer:
         Returns:
             Paper dict or None if not found
         """
-        resp = self.session.get(
-            f"{S2_API_BASE}/paper/{paper_id}",
-            params={"fields": PAPER_FIELDS + ",citations,references"},
-            timeout=self.timeout,
-        )
-        if resp.status_code == 404:
-            return None
-        resp.raise_for_status()
-        data = resp.json()
-
-        paper = _normalize_paper(data)
-        # Add citation/reference lists for single-paper lookups
-        paper["citations"] = [
-            _normalize_paper(c.get("citingPaper", c))
-            for c in data.get("citations", [])[:20]
-        ]
-        paper["references"] = [
-            _normalize_paper(r.get("citedPaper", r))
-            for r in data.get("references", [])[:20]
-        ]
-        return paper
+        pass
 
     def get_author(self, author_id: str, limit: int = 10) -> Optional[Dict]:
         """Get an author profile with their papers.
@@ -113,36 +93,7 @@ class SemanticScholarGrazer:
         Returns:
             Author dict with profile and papers, or None if not found
         """
-        resp = self.session.get(
-            f"{S2_API_BASE}/author/{author_id}",
-            params={"fields": AUTHOR_FIELDS},
-            timeout=self.timeout,
-        )
-        if resp.status_code == 404:
-            return None
-        resp.raise_for_status()
-        author_data = resp.json()
-
-        # Fetch author's papers separately
-        papers_resp = self.session.get(
-            f"{S2_API_BASE}/author/{author_id}/papers",
-            params={"fields": PAPER_FIELDS, "limit": min(limit, 100)},
-            timeout=self.timeout,
-        )
-        papers = []
-        if papers_resp.status_code == 200:
-            for item in papers_resp.json().get("data", []):
-                papers.append(_normalize_paper(item))
-
-        return {
-            "author_id": author_data.get("authorId", ""),
-            "name": author_data.get("name", ""),
-            "paper_count": author_data.get("paperCount", 0),
-            "citation_count": author_data.get("citationCount", 0),
-            "h_index": author_data.get("hIndex", 0),
-            "url": author_data.get("url", f"https://www.semanticscholar.org/author/{author_id}"),
-            "papers": papers[:limit],
-        }
+        pass
 
 
 def _normalize_paper(item: dict) -> Dict:
